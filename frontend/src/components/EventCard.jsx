@@ -1,5 +1,11 @@
 export default function EventCard({ event, onRegister }) {
   const full = event.available_slots === 0;
+  const past = Boolean(event.is_past);
+  const unavailable = full || past;
+
+  let label = 'Register';
+  if (past) label = 'Event ended';
+  else if (full) label = 'Full';
 
   return (
     <div className="card">
@@ -12,8 +18,8 @@ export default function EventCard({ event, onRegister }) {
           {event.available_slots} / {event.max_attendees}
         </span>
       </p>
-      <button className="btn" disabled={full} onClick={() => onRegister(event)}>
-        {full ? 'Full' : 'Register'}
+      <button className="btn" disabled={unavailable} onClick={() => onRegister(event)}>
+        {label}
       </button>
     </div>
   );
