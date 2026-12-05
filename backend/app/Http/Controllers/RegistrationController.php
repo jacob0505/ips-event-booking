@@ -25,6 +25,11 @@ class RegistrationController extends Controller
                     return ['status' => 404, 'message' => 'Event not found.'];
                 }
 
+                // 活動日期早於今天就不能報名（當天仍可報名）
+                if ($event->event_date->lt(now()->startOfDay())) {
+                    return ['status' => 422, 'message' => 'This event has already passed.'];
+                }
+
                 // 2) 名額檢查
                 $count = Registration::where('event_id', $event->id)->count();
                 if ($count >= $event->max_attendees) {
@@ -51,8 +56,11 @@ class RegistrationController extends Controller
                 return ['status' => 201, 'message' => 'Registered successfully.'];
             });
         } catch (QueryException $e) {
-            // 同一人同時報名「同一天不同活動」→ 兩個交易鎖不同列，由 UNIQUE 索引擋下
-            if (($e->errorInfo[1] ?? null) === 1062) {
+            // MySQL: 23000 / 1062，PostgreSQL: 23505
+            $isDuplicate = in_array($e->getCode(), ['23000', '23505'], true)
+                && in_array($e->errorInfo[1] ?? null, [1062, 7], true);
+
+            if ($isDuplicate) {
                 return response()->json([
                     'success' => false,
                     'message' => 'You already registered for an event on this date.',

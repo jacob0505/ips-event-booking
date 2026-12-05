@@ -31,6 +31,7 @@ class EventController extends Controller
                 'max_attendees'   => $e->max_attendees,
                 'registered'      => $e->registrations_count,
                 'available_slots' => max(0, $e->max_attendees - $e->registrations_count),
+                'is_past'         => $e->event_date->lt(now()->startOfDay()),
             ]);
 
         return response()->json(['success' => true, 'data' => $events]);

@@ -19,11 +19,11 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $events = [
-            ['Laravel Workshop',   '2026-11-23', 30, 'Hands-on Laravel API session.'],
-            ['React Meetup',       '2026-11-26', 20, 'Same date as Laravel Workshop (for testing).'],
-            ['PHP Conference',     '2026-12-05', 100, 'Annual PHP community event.'],
-            ['Tiny Roundtable',    '2026-12-10', 1,  'Only 1 slot (for testing full state).'],
-            ['DevOps Bootcamp',    '2026-12-15', 50, 'CI/CD and Docker basics.'],
+            ['Laravel Workshop',   '2027-01-10', 30,  'Hands-on Laravel API session.'],
+            ['React Meetup',       '2027-01-10', 20,  'Same date as Laravel Workshop (for testing).'],
+            ['PHP Conference',     '2027-02-05', 100, 'Annual PHP community event.'],
+            ['Tiny Roundtable',    '2027-02-20', 1,   'Only 1 slot (for testing full state).'],
+            ['DevOps Bootcamp',    '2027-03-15', 50,  'CI/CD and Docker basics.'],
         ];
 
         foreach ($events as [$title, $date, $max, $desc]) {
